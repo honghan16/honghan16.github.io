@@ -4,195 +4,328 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hong Han – Research Portfolio</title>
+<meta name="description" content="Hong Han, Ph.D. in Medical Engineering, California Institute of Technology. Imaging-guided acoustic microrobots and transistor-based neuromorphic devices.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: formal, precise, quiet confidence of a journal figure page
-   IDEA: a printed research dossier, each project laid out like a figure panel with its caption
-   PICTURE: a cross-section of a hollow microrobot trapping a bubble, driven by ultrasound wavefronts
-   COLOUR and TYPE: white paper, ink, deep teal for acoustics, coral for the bubble; Spectral + Inter
-   LAYOUT: name band, picture, then ruled sections: research, publications, skills, recognition, links */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1416);--ink:light-dark(#14181a,#e8ecec);--mute:light-dark(#5b6366,#9aa5a7);--rule:light-dark(#dfe3e3,#263033);--teal:light-dark(#0b6e73,#4fc1c4);--tealbg:light-dark(#e8f3f3,#132729);--coral:light-dark(#e2553f,#ff7a63);--panel:light-dark(#f6f8f8,#151c1e)}
+/* VOICE: formal academic homepage, calm and exact
+   IDEA: a well-set faculty profile page: name block, then ruled sections like a printed CV
+   PICTURE: portrait in the name block; the research overview figure as the one large image
+   COLOUR and TYPE: white paper, near-black ink, one deep blue for links; Source Serif 4 headings, Inter body
+   LAYOUT: sticky name bar with section links, 980px reading column, ruled sections, two columns where lists pair */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111417);--ink:light-dark(#1a1d21,#e6e8ea);--mute:light-dark(#5d646b,#9aa2aa);--rule:light-dark(#e3e6e9,#2a2f35);--link:light-dark(#1f4e8c,#7fb0ec);--soft:light-dark(#f5f7f9,#171b20)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
-h2{font-size:clamp(26px,3vw,34px);margin-bottom:22px}
-h3{font-size:21px;margin-bottom:6px}
-a{color:var(--teal);text-underline-offset:3px}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
-.rule{border-top:1px solid var(--rule)}
-.scroll{overflow-x:auto}
-html{scroll-padding-top:72px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:2px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:26px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin-bottom:6px}
+h3{font-size:17px;font-family:Inter,system-ui,sans-serif;font-weight:600}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,18px)}
+section{padding:56px 0 8px}
+.mute{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
 <style>
-.top{background:var(--tealbg)}
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(40px,5.4vw,60px)}
-.role{font-size:18px;color:var(--mute);margin:10px 0 18px}
-.lead{max-width:62ch;margin:0 0 22px}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--teal);color:var(--teal);text-decoration:none;font-weight:600;font-size:15px}
-.btn.solid{background:var(--teal);color:var(--bg)}
-.btn:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-.art{width:100%;aspect-ratio:1/0.82}
-.art svg{width:100%;height:100%;display:block}
-.wave{animation:pulse 3.2s ease-out infinite;transform-origin:50px 200px}
-.wave:nth-of-type(2){animation-delay:1.06s}.wave:nth-of-type(3){animation-delay:2.12s}
-@keyframes pulse{0%{opacity:0;transform:translateX(-10px)}25%{opacity:.85}100%{opacity:0;transform:translateX(90px)}}
-.cap{font-size:13.5px;color:var(--mute);margin-top:6px}
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;gap:24px;min-height:56px}
+.nav .me{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:19px;color:var(--ink);white-space:nowrap}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.nav ul::-webkit-scrollbar{display:none}
+.nav li a{display:block;padding:8px 10px;color:var(--mute);font-size:14.5px;font-weight:500;white-space:nowrap;border-radius:6px}
+.nav li a:hover{color:var(--ink);background:var(--soft);text-decoration:none}
+@media(max-width:760px){.nav .wrap{flex-wrap:wrap;gap:0;padding-top:6px}.nav ul{margin-left:-10px;width:calc(100% + 10px)}}
 </style>
-<header class="band top">
-<div class="wrap hero">
+<nav class="nav" aria-label="Sections">
+<div class="wrap">
+<a class="me" href="#about">Hong Han</a>
+<ul>
+<li><a href="#education">Education</a></li>
+<li><a href="#research">Research</a></li>
+<li><a href="#publications">Publications</a></li>
+<li><a href="#talks">Talks</a></li>
+<li><a href="#awards">Awards</a></li>
+<li><a href="#teaching">Teaching</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</div>
+</nav>
+
+<style>
+.about{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;align-items:start;padding-top:48px}
+.photo{width:200px;height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+.about h1{font-size:clamp(36px,4.6vw,46px);font-weight:700}
+.pos{margin:10px 0 0;font-size:16.5px}
+.pos span{display:block}
+.pos .aff{color:var(--mute)}
+.interests{margin:16px 0 0;font-size:15px}
+.interests b{font-weight:600}
+.bio{margin:16px 0 0;max-width:68ch}
+.links{display:flex;flex-wrap:wrap;gap:6px 20px;margin:18px 0 0;padding:14px 0 0;border-top:1px solid var(--rule);font-size:15px;list-style:none}
+.links li{white-space:nowrap}
+.links .lbl{color:var(--mute);margin-right:6px}
+@media(max-width:680px){.about{grid-template-columns:minmax(0,1fr);gap:22px}.photo{width:150px}}
+</style>
+<header class="wrap about" id="about">
+<img class="photo" src="photo.jpg" alt="Portrait of Hong Han" width="640" height="640">
 <div>
 <h1>Hong Han</h1>
-<p class="role">Ph.D. Candidate in Medical Engineering, California Institute of Technology · Advisor: Prof. Wei Gao</p>
-<p class="lead">I design and fabricate small-scale devices that work inside the body. My doctoral research develops imaging-guided, bioresorbable acoustic microrobots, built by two-photon polymerization and validated from cell culture to in vivo models. My earlier M.S. work in electrical engineering developed transistor-based neuromorphic devices. My long-term goal is intelligent microrobotic systems that join local actuation with soft bioelectronic sensing.</p>
-<div class="btns">
-<a class="btn solid" href="#research">Research</a>
-<a class="btn" href="#publications">Publications</a>
-<a class="btn" href="https://scholar.google.com/citations?user=BEy0yaIAAAAJ&amp;hl=en">Google Scholar</a>
-<a class="btn" href="https://orcid.org/0000-0002-2852-8662">ORCID</a>
-</div>
-</div>
-<figure class="art" style="margin:0">
-<svg viewBox="0 0 400 330" role="img" aria-label="Cross-section of a hollow hydrogel microrobot with a trapped air bubble, driven by ultrasound wavefronts from the left">
-<defs>
-<radialGradient id="shell" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="var(--bg)"/><stop offset="1" stop-color="var(--teal)" stop-opacity=".35"/></radialGradient>
-<radialGradient id="bub" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="var(--coral)" stop-opacity=".55"/><stop offset="1" stop-color="var(--coral)"/></radialGradient>
-</defs>
-<g fill="none" stroke="var(--teal)" stroke-width="3" stroke-linecap="round">
-<path class="wave" d="M40 110 Q60 200 40 290"/><path class="wave" d="M40 110 Q60 200 40 290"/><path class="wave" d="M40 110 Q60 200 40 290"/>
-</g>
-<ellipse cx="250" cy="300" rx="110" ry="12" fill="var(--ink)" opacity=".08"/>
-<circle cx="250" cy="180" r="112" fill="url(#shell)" stroke="var(--teal)" stroke-width="3"/>
-<circle cx="250" cy="180" r="74" fill="var(--bg)" stroke="var(--teal)" stroke-width="2" stroke-dasharray="4 5"/>
-<rect x="232" y="64" width="36" height="46" fill="var(--bg)"/><path d="M232 66 V108 M268 66 V108" stroke="var(--teal)" stroke-width="3"/>
-<rect x="134" y="162" width="46" height="36" fill="var(--bg)"/><path d="M136 162 H180 M136 198 H180" stroke="var(--teal)" stroke-width="3"/>
-<circle cx="252" cy="182" r="58" fill="url(#bub)"/>
-<circle cx="232" cy="160" r="12" fill="#fff" opacity=".7"/>
-<path d="M300 300 l40 0" stroke="var(--mute)" stroke-width="2"/>
-<text x="320" y="320" text-anchor="middle" font-size="12" fill="var(--mute)" font-family="Inter,sans-serif">schematic</text>
-<text x="252" y="187" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="Inter,sans-serif">air bubble</text>
-<text x="60" y="96" font-size="13" fill="var(--teal)" font-family="Inter,sans-serif">ultrasound</text>
-</svg>
-<figcaption class="cap">Bioresorbable acoustic microrobot: a hydrogel shell with two openings traps an air bubble whose oscillation under ultrasound propels the robot.</figcaption>
-</figure>
+<p class="pos"><span>Ph.D. in Medical Engineering</span><span class="aff">California Institute of Technology · Advisor: Prof. Wei Gao</span></p>
+<p class="interests">Medical Microrobotics · Bioelectronic Devices · Microfabrication</p>
+<p class="bio">My doctoral research focuses on imaging-guided, bioresorbable acoustic microrobots for in vivo therapeutic delivery, and my M.S. research focused on transistor-based neuromorphic devices. My long-term goal is to develop intelligent nano- and microscale devices for translational healthcare applications.</p>
+<ul class="links">
+<li><span class="lbl">Email</span>honghan@caltech.edu</li>
+<li><a href="https://scholar.google.com/citations?user=BEy0yaIAAAAJ&amp;hl=en">Google Scholar</a></li>
+<li><a href="https://orcid.org/0000-0002-2852-8662">ORCID</a></li>
+<li><a href="https://www.linkedin.com/in/hong-han-245480326/">LinkedIn</a></li>
+</ul>
 </div>
 </header>
 
 <style>
-.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
-.p{padding-top:18px;border-top:2px solid var(--ink)}
-.p .venue{font-size:14px;color:var(--teal);font-weight:600;margin-bottom:8px}
-.p p{margin:0 0 10px}
+.fig{margin:40px 0 0;border:1px solid var(--rule);border-radius:10px;background:#fff;padding:clamp(10px,2vw,20px)}
+.fig img{width:100%;height:auto;display:block;aspect-ratio:540/267.7}
+.cap{font-size:14px;color:var(--mute);margin:10px 0 0}
+</style>
+<div class="wrap">
+<figure class="fig" style="margin-bottom:0">
+<img src="figure.svg" alt="Overview of bioresorbable acoustic microrobots: fabrication, ultrasound propulsion, imaging, tumor targeting, drug release and degradation in the bladder, with single-bubble microrobots for gas–sonodynamic therapy" width="1080" height="535">
+</figure>
+<p class="cap"><b style="color:var(--ink);font-weight:600">Figure.</b> (a) Imaging-guided bioresorbable acoustic microrobots <a href="https://doi.org/10.1126/scirobotics.adp3593">[1]</a>. (b, c) Single-bubble acoustic microrobots for on-demand gas–sonodynamic therapy <a href="https://doi.org/10.1038/s41467-026-80084-9">[2]</a>.</p>
+</div>
+
+<style>
+.cv{list-style:none;margin:0;padding:0}
+.cv>li{padding:16px 0;border-bottom:1px solid var(--rule)}
+.cv>li:last-child{border-bottom:0}
+.row{display:flex;justify-content:space-between;gap:6px 24px;flex-wrap:wrap;align-items:baseline}
+.row .r{color:var(--mute);font-size:15px;white-space:nowrap}
+.inst{font-weight:600;font-size:16.5px}
+.deg{margin-top:4px}
+.sub{color:var(--mute);font-size:15px;margin-top:1px}
+</style>
+<section class="wrap" id="education">
+<h2>Education and research experience</h2>
+<ul class="cv">
+<li><div class="row"><span class="inst">California Institute of Technology</span><span class="r">Pasadena, USA</span></div>
+<div class="row deg"><span>Ph.D. in Medical Engineering</span><span class="r">09/2021 – 12/2026</span></div>
+<div class="sub">Advisor: Prof. Wei Gao · Imaging-Guided Acoustic Microrobots for In Vivo Therapeutic Delivery</div>
+<div class="row deg"><span>M.S. in Medical Engineering</span><span class="r">09/2021 – 09/2023</span></div></li>
+<li><div class="row"><span class="inst">Nankai University</span><span class="r">Tianjin, China</span></div>
+<div class="row deg"><span>M.S. in Electronic Science and Technology</span><span class="r">09/2018 – 06/2021</span></div>
+<div class="sub">Advisor: Prof. Wentao Xu · Transistor-Based Neuromorphic Devices</div></li>
+<li><div class="row"><span class="inst">Nankai University</span><span class="r">Tianjin, China</span></div>
+<div class="row deg"><span>B.S. in Chemical Biology</span><span class="r">09/2014 – 06/2018</span></div>
+<div class="row deg"><span>Visiting student, University of Pennsylvania</span><span class="r">11/2017 – 05/2018</span></div>
+<div class="sub">Advisor: Prof. Virgil Percec · Synthesis and Self-Assembly of Photoresponsive Janus Dendrimers</div></li>
+</ul>
+</section>
+
+<style>
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.p{padding:18px 0;border-bottom:1px solid var(--rule)}
+.p .v{font-size:13.5px;color:var(--mute);font-weight:500;margin-bottom:4px}
+.p h3{margin-bottom:6px}
+.p p{margin:0 0 6px;font-size:15.5px}
 .p .note{font-size:14px;color:var(--mute)}
+.rsub{padding:24px 0;border-bottom:1px solid var(--rule)}
+.rsub:last-child{border-bottom:0}
+.rsub h3{font-family:"Source Serif 4",Georgia,serif;font-size:21px;font-weight:600;margin-bottom:10px}
+.rsub p{margin:0 0 12px;font-size:15.5px;max-width:78ch}
+.rsub .feat{font-size:14.5px;color:var(--mute)}
+.neuro{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:32px;align-items:start}
+.neuro p{margin:0 0 10px;font-size:15.5px}
+.neuro figure{margin:0}
+.neuro img{width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:8px;background:#fff}
+.neuro figcaption{font-size:13.5px;color:var(--mute);margin-top:6px}
+@media(max-width:700px){.neuro{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.proj{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="research">
-<div class="wrap">
+<section class="wrap" id="research">
 <h2>Research</h2>
-<div class="proj" id="proj"></div>
+<div class="rsub">
+<h3>Imaging-Guided Bioresorbable Acoustic Microrobots for In Vivo Therapy</h3>
+<p>Acoustic microrobots can carry drugs deep into the body, but in vivo use requires stable propulsion in biofluids, real-time imaging, and safe degradation. I developed hydrogel microrobots by two-photon polymerization, with a dual-opening cavity that stabilizes ultrasound-driven propulsion and a selective surface treatment that keeps their microbubbles for 13 days in urine. Combining acoustic propulsion, magnetic steering, and ultrasound tracking, I demonstrated imaging-guided drug delivery that reduced bladder tumor signal by about 93% in mice <a href="#pub-1">[1]</a>. I then designed single-bubble microrobots that store therapeutic gas and release it on demand for gas–sonodynamic therapy <a href="#pub-2">[2]</a>.</p>
+<p class="feat">See features in <a href="https://www.caltech.edu/about/news/minuscule-robots-for-targeted-drug-delivery">Caltech News</a>, <a href="https://physicsworld.com/a/could-bubble-like-microrobots-be-the-drug-delivery-vehicles-of-the-future/">Physics World</a>, <a href="https://www.reuters.com/video/watch/idRW067311022025RP1/">Reuters</a>, <a href="https://www.the-sun.com/tech/13099433/tiny-robots-cancer-tumours-health/">The Sun</a>, etc.</p>
+</div>
+<div class="rsub">
+<h3>Ingestible Microbubble Robots for Gastric Stimulation</h3>
+<p>I helped develop biodegradable, protein-based microbubble robots that combine chemotactic propulsion, magnetic steering, ultrasound imaging, and ultrasound-triggered drug release <a href="#pub-3">[3]</a>. I am now testing whether mechanical and electrical stimulation delivered by microbubble robots can modulate gastric motility.</p>
+</div>
+<div class="rsub neuro">
+<div>
+<h3>Neuromorphic and Bioinspired Devices</h3>
+<p>During my M.S., I studied how ion transport in polymers controls synaptic plasticity <a href="#pub-4">[4–8]</a>. I developed an electrochromic neuromorphic transistor that displays synaptic weights as color for electronics-free, in-sensor computing <a href="#pub-4">[4]</a>, and flexible fibrous devices that emulate multilevel nerve pathways and reflexes <a href="#pub-9">[9, 10]</a>.</p>
+</div>
+<figure>
+<img src="fig3.jpg" alt="Fibrous neuromorphic device emulating multilevel nerve pathways: brain and spinal cord pathways, device structure with copper wire, PEO-Na+ electrolyte and graphene channel, and excitatory and inhibitory responses" width="791" height="884">
+<figcaption>Fibrous neuromorphic devices for emulating multilevel nerve pathways <a href="#pub-9">[9]</a>.</figcaption>
+</figure>
 </div>
 </section>
 
 <style>
-.pubs{list-style:none;margin:0;padding:0}
-.pubs li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--rule)}
-.pubs .yr{font-weight:600;color:var(--mute);white-space:nowrap}
-.pubs .t{font-weight:600}
-.pubs .m{font-size:14.5px;color:var(--mute)}
-.stat{font-size:15px;color:var(--mute);margin:-8px 0 18px}
+.pubs{margin:0;padding:0 0 0 2.2em}
+.pubs li{padding:12px 0 12px 4px;border-bottom:1px solid var(--rule)}
+.pubs li::marker{color:var(--mute);font-size:14px}
+.pubs .au{font-size:15px}
+.pubs .t{display:block;font-weight:600;color:var(--ink);margin:2px 0}
+.pubs .t:hover{color:var(--link)}
+.pubs .j{font-size:15px;color:var(--mute)}
+.pubs .j i{color:var(--ink)}
+.pubnote{font-size:14.5px;color:var(--mute);margin:10px 0 4px}
 </style>
-<section class="band rule" id="publications">
-<div class="wrap">
+<section class="wrap" id="publications">
 <h2>Selected publications</h2>
-<p class="stat">43 peer-reviewed publications, 9 as first author. Full list on <a href="https://scholar.google.com/citations?user=BEy0yaIAAAAJ&amp;hl=en">Google Scholar</a>, <a href="https://orcid.org/0000-0002-2852-8662">ORCID</a> and the <a href="https://gao.caltech.edu/publications.html">Gao Group publication page</a>. # equal contribution.</p>
-<ul class="pubs" id="pubs"></ul>
-</div>
+<p class="pubnote">43 peer-reviewed publications, 9 as first or co-first author. Full list on <a href="https://scholar.google.com/citations?user=BEy0yaIAAAAJ&amp;hl=en">Google Scholar</a>. # co-first author; * corresponding author.</p>
+<ol class="pubs" id="pubs"></ol>
 </section>
 
 <style>
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
-.sk{list-style:none;margin:0;padding:0}
-.sk li{padding:12px 0;border-bottom:1px solid var(--rule)}
-.sk b{display:block;font-weight:600}
-.sk span{color:var(--mute);font-size:15px}
-@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+.talks{margin:0;padding:0 0 0 2.2em}
+.talks li{padding:12px 0 12px 4px;border-bottom:1px solid var(--rule);font-size:15.5px}
+.talks li::marker{color:var(--mute);font-size:14px}
+.talks b{font-weight:600}
+.talks .ty{color:var(--mute)}
+.talks .ses{display:block;color:var(--mute);font-size:14.5px}
 </style>
-<section class="band rule" id="skills">
+<section class="wrap" id="talks">
+<h2>Invited talks and conference presentations</h2>
+<ol class="talks" id="talks-list"></ol>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+.two>section{padding-top:44px}
+.lst{list-style:none;margin:0;padding:0}
+.lst li{padding:11px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+.lst b{font-weight:600}
+.lst .d{display:block;color:var(--mute);font-size:14.5px}
+.aw{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.aw .y{color:var(--mute);font-size:14.5px;white-space:nowrap}
+.grp{font-size:14px;font-weight:600;color:var(--mute);margin:16px 0 0}
+.intro{font-size:15px;color:var(--mute);margin:10px 0 0}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
 <div class="wrap two">
-<div>
+<section id="awards">
+<h2>Selected awards and honors</h2>
+<ul class="lst" id="honors"></ul>
+</section>
+<section id="skills">
 <h2>Technical skills</h2>
-<ul class="sk" id="skills-list"></ul>
+<ul class="lst" id="skills-list"></ul>
+</section>
 </div>
-<div>
-<h2>Recognition and service</h2>
-<ul class="sk" id="honors"></ul>
+
+<div class="wrap two">
+<section id="teaching">
+<h2>Teaching experience</h2>
+<ul class="lst">
+<li><b>Invited lecturer, MedE 201: Introduction to Medical Devices</b><span class="d">Caltech · Spring 2025 and Spring 2026</span></li>
+<li><b>Teaching assistant, MedE 201: Introduction to Medical Devices</b><span class="d">Caltech · Spring 2025</span></li>
+<li><b>Teaching assistant, MedE 101B: Introduction to Clinical Physiology and Pathophysiology for Engineers</b><span class="d">Caltech · Winter 2025</span></li>
+</ul>
+</section>
+<section id="mentoring">
+<h2>Research mentoring</h2>
+<p class="intro">Mentored two junior graduate students and four undergraduate researchers in experimental research and graduate school preparation; three mentees entered graduate programs at Georgia Tech and UC Berkeley. † co-first author.</p>
+<p class="grp">Graduate students</p>
+<ul class="lst">
+<li><b>Xiaotian Ma</b> (2022–2025; Ph.D. student, Caltech)<span class="d">Sci. Robot. (2024)†, Nat. Commun. (2026)†</span></li>
+<li><b>Dong Hung Truong</b> (2025–2026; Ph.D. student, Caltech)<span class="d">Nat. Commun. (2026)</span></li>
+</ul>
+<p class="grp">Undergraduate researchers</p>
+<ul class="lst">
+<li><b>Payal N. Patel</b> (2021–2025; now Ph.D. student, Georgia Tech)<span class="d">Sci. Robot. (2024), Nat. Nanotechnol. (2026)</span></li>
+<li><b>Claire L. Hays</b> (2022–2026; now Ph.D. student, Georgia Tech)<span class="d">Sci. Robot. (2024), Nat. Commun. (2026)</span></li>
+<li><b>Rachel Reyes Segura</b> (2025–2026; now M.S. student, UC Berkeley)<span class="d">Nat. Commun. (2026)</span></li>
+<li><b>Camilla Fezzi</b> (2025–present; Caltech undergraduate)<span class="d">Nat. Commun. (2026)</span></li>
+</ul>
+</section>
 </div>
-</div>
+
+<section class="wrap" id="service">
+<h2>Service and memberships</h2>
+<ul class="lst">
+<li><b>Journal reviewer</b> (20+ manuscripts)<span class="d">Advanced Materials; Advanced Functional Materials; ACS Nano; Scientific Reports; Smart Materials in Medicine; Materials Today Chemistry; Micro and Nano Systems Letters; Advances in Electrical Engineering, Electronics and Energy</span></li>
+<li><b>Member</b>, Materials Research Society (MRS)</li>
+</ul>
 </section>
 
 <style>
-.foot{background:var(--panel)}
-.links{display:flex;flex-wrap:wrap;gap:10px 28px;margin:6px 0 18px}
-.foot p{margin:0;color:var(--mute);font-size:15px}
+.foot{margin-top:52px;background:var(--soft);border-top:1px solid var(--rule);padding:34px 0 40px}
+.foot h2{border:0;padding:0;font-size:22px}
+.foot p{margin:8px 0 0;font-size:15px}
+.foot .small{color:var(--mute);font-size:13.5px;margin-top:18px}
 </style>
-<footer class="band rule foot" id="contact">
+<footer class="foot" id="contact">
 <div class="wrap">
-<h2>Contact and links</h2>
-<div class="links">
-<a href="https://scholar.google.com/citations?user=BEy0yaIAAAAJ&amp;hl=en">Google Scholar</a>
-<a href="https://orcid.org/0000-0002-2852-8662">ORCID 0000-0002-2852-8662</a>
-<a href="https://gao.caltech.edu/">Gao Research Group, Caltech</a>
-<a href="https://merkin.caltech.edu/news/minuscule-robots-for-targeted-drug-delivery">Caltech news: bioresorbable acoustic microrobots</a>
-</div>
-<p>Email: honghan@caltech.edu · Medical Engineering, California Institute of Technology, Pasadena, CA 91125</p>
+<h2>Contact</h2>
+<p>Hong Han · Andrew and Peggy Cherng Department of Medical Engineering, California Institute of Technology, Pasadena, CA 91125, USA</p>
+<p>Email: honghan@caltech.edu · <a href="https://scholar.google.com/citations?user=BEy0yaIAAAAJ&amp;hl=en">Google Scholar</a> · <a href="https://orcid.org/0000-0002-2852-8662">ORCID</a> · <a href="https://www.linkedin.com/in/hong-han-245480326/">LinkedIn</a></p>
+<p class="small">Last updated December 2026</p>
 </div>
 </footer>
 
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const projects=[
-{t:'Imaging-guided bioresorbable acoustic microrobots',v:'Science Robotics, 2024 · first author',d:'Hydrogel microrobots printed by two-photon polymerization, with a hydrophobic inner cavity that keeps a microbubble for days and a hydrophilic outer layer that limits aggregation and lets the robot degrade. Under focused ultrasound they navigate biofluids with imaging guidance and delivered drugs that shrank bladder tumors in mice.',n:'Role: device design, fabrication, characterization and in vivo studies.',u:'https://doi.org/10.1126/scirobotics.adp3593'},
-{t:'Ultrasound-propelled microrobots for therapeutic gas delivery',v:'Nature Communications, 2026 · first author · accepted',d:'Acoustic microrobots that carry therapeutic gas and combine gas delivery with sonodynamic therapy, extending the platform from propulsion to treatment.',n:'Steering uses closed-loop magnetic control.',u:'https://doi.org/10.1038/s41467-026-80084-9'},
-{t:'Enzymatic microbubble robots',v:'Nature Nanotechnology, 2026 · second author',d:'Microbubble robots that combine enzymatic activity with acoustic function.',n:'Role: microrobot preparation and characterization; proposed the method to attach functional nanoparticles to the microbubbles.',u:'https://doi.org/10.1038/s41565-025-02109-6'},
-{t:'Multimodal microbubble robots for gut–brain stimulation',v:'Ongoing project',d:'Microbubble robots designed to deliver mechanical and chemical stimulation in the gut, as a route to modulating gut–brain signaling.',n:'Builds on the acoustic microrobot and microbubble platforms above.',u:''}
-];
-document.getElementById('proj').innerHTML=projects.map(p=>`<article class="p"><div class="venue">${esc(p.v)}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><p class="note">${esc(p.n)}${p.u?` · <a href="${esc(p.u)}">Paper</a>`:''}</p></article>`).join('');
+const me=s=>esc(s).replace(/H\. Han(#?)/,'<b>H. Han$1</b>');
 
-const pubs=[
-{y:'2026',t:'Ultrasound-propelled microrobots for therapeutic gas delivery and gas–sonodynamic therapy',m:'H. Han et al., W. Gao. Nature Communications (accepted).',u:'https://doi.org/10.1038/s41467-026-80084-9'},
-{y:'2026',t:'Photothermally gated nanorobots for active blood–brain barrier transcytosis and brain delivery',m:'J. Yoo, S. Kim, W. Yoo, H. Han, et al., W. Gao. Science Robotics 11, eaef1928.',u:'https://doi.org/10.1126/scirobotics.aef1928'},
-{y:'2026',t:'Enzymatic microbubble robots',m:'S. Tang, H. Han, et al., W. Gao. Nature Nanotechnology 21, 397–406.',u:'https://doi.org/10.1038/s41565-025-02109-6'},
-{y:'2024',t:'Imaging-guided bioresorbable acoustic hydrogel microrobots',m:'H. Han#, X. Ma#, W. Deng#, J. Zhang#, et al., D. Wu, Q. Zhou, J. R. Greer, W. Gao. Science Robotics 9, eadp3593.',u:'https://doi.org/10.1126/scirobotics.adp3593'}
-];
-document.getElementById('pubs').innerHTML=pubs.map(p=>`<li><span class="yr">${esc(p.y)}</span><div><a class="t" href="${esc(p.u)}">${esc(p.t)}</a><div class="m">${esc(p.m)}</div></div></li>`).join('');
 
-const skills=[
-['Microfabrication','Two-photon polymerization (Nanoscribe) of 3D microstructures; thin-film transistor device fabrication'],
-['Device design','Microrobot architecture and spatial material composition; bioresorbable device design'],
-['Actuation and control','Acoustic (ultrasound) propulsion; closed-loop magnetic steering'],
-['Materials','Hydrogels, surface chemistry, functional nanoparticle coatings; structural and degradation characterization'],
-['Electronics','M.S. in electrical engineering; neuromorphic transistor devices; signal processing'],
-['Biology','Cell and tumor spheroid culture; in vitro to in vivo validation']
+const pubs=[{"a": "H. Han#, X. Ma#, W. Deng#, J. Zhang#, J. O. Dabiri, L. V. Wang, M. G. Shapiro, D. Wu, Q. Zhou, J. R. Greer, W. Gao*", "t": "Imaging-guided bioresorbable acoustic hydrogel microrobots", "j": "Science Robotics", "x": "9, eadp3593 (2024)", "u": "https://doi.org/10.1126/scirobotics.adp3593"},
+{"a": "H. Han, X. Ma, J. Yoo, S. Tang, H. D. Truong, P. Serles, K. Zhao, E. C-Hidalgo, D. D. Tang, G. Chen, C. Fezzi, J. Zhang, C. Hays, R. J. R. Segura, Z. Jin, A. Liu, M. G. Shapiro, J. R. Greer, Q. Zhou, W. Gao*", "t": "Ultrasound-propelled microrobots for therapeutic gas delivery and gas–sonodynamic therapy", "j": "Nature Communications", "x": "(2026), accepted", "u": "https://doi.org/10.1038/s41467-026-80084-9"},
+{"a": "S. Tang, H. Han, X. Ma, P. N. Patel, C. Gong, M. G. Shapiro, Q. Zhou, W. Gao*", "t": "Enzymatic microbubble robots", "j": "Nature Nanotechnology", "x": "21, 397–406 (2026)", "u": "https://doi.org/10.1038/s41565-025-02109-6"},
+{"a": "Y. Ni#, J. Liu#, H. Han#, Q. Yu, L. Yang, Z. Xu, C. Jiang, L. Liu, W. Xu*", "t": "Visualized in-sensor computing", "j": "Nature Communications", "x": "15, 3454 (2024)", "u": "https://doi.org/10.1038/s41467-024-47630-9"},
+{"a": "H. Han, F. Ge, M. Ma, H. Yu, H. Wei, X. Zhao, H. Yao, J. Gong, L. Qiu, W. Xu*", "t": "Mixed receptors of AMPA and NMDA emulated using a ‘polka dot’-structured two-dimensional conjugated polymer-based artificial synapse", "j": "Nanoscale Horizons", "x": "5, 1324–1331 (2020)", "u": "https://scholar.google.com/scholar?q=%22Mixed%20receptors%20of%20AMPA%20and%20NMDA%20emulated%20using%20a%20%E2%80%98polka%20dot%E2%80%99-structured%20two-dimensional%20conjugated%20polymer-based%20artificial%20synapse%22"},
+{"a": "H. Han, Z. Xu, K. Guo, Y. Ni, M. Ma, H. Yu, H. Wei, J. Gong, S. Zhang, W. Xu*", "t": "Tunable synaptic plasticity in crystallized conjugated polymer nanowire artificial synapses", "j": "Advanced Intelligent Systems", "x": "2, 1900176 (2020)", "u": "https://doi.org/10.1002/aisy.201900176"},
+{"a": "H. Han, H. Yu, H. Wei, J. Gong, W. Xu*", "t": "Recent progress on three-terminal artificial synapses: from device to system", "j": "Small", "x": "15, 1900695 (2019)", "u": "https://doi.org/10.1002/smll.201900695"},
+{"a": "H. Wei#, H. Han#, K. Guo, H. Yu, J. Gong, M. Ma, Y. Ni, J. Feng, Z. Xu, W. Xu*", "t": "Artificial synapses that exploit ionic modulation for perception and integration", "j": "Materials Today Physics", "x": "18, 100329 (2021)", "u": "https://scholar.google.com/scholar?q=%22Artificial%20synapses%20that%20exploit%20ionic%20modulation%20for%20perception%20and%20integration%22"},
+{"a": "Y. Ni#, H. Han#, J. Liu, Y. Choi, L. Liu, Z. Xu, L. Yang, C. Jiang, W. Gao, W. Xu*", "t": "A fibrous neuromorphic device for multi-level nerve pathways implementing knee jerk reflex and cognitive activities", "j": "Nano Energy", "x": "104, 107898 (2022)", "u": "https://scholar.google.com/scholar?q=%22A%20fibrous%20neuromorphic%20device%20for%20multi-level%20nerve%20pathways%20implementing%20knee%20jerk%20reflex%20and%20cognitive%20activities%22"},
+{"a": "L. Yang#, S. Zhang#, Y. Li#, H. Han#, Q. Cheng, Z. Xu, N. Wu, W. Xu*", "t": "Artificial sensory and motor nervous systems enabled by bioinspired nanowire heterostructure synapse", "j": "InfoMat", "x": "8, e70137 (2026)", "u": "https://scholar.google.com/scholar?q=%22Artificial%20sensory%20and%20motor%20nervous%20systems%20enabled%20by%20bioinspired%20nanowire%20heterostructure%20synapse%22"},
+{"a": "J. Yoo, S. Kim, W. Yoo, H. Han, G. Kim, A. W. Tessema, S. Kim, S. Tang, J. Kim, H. D. Truong, X. Ma, G. Kim, S. Won, J.-W. Choi, J. Hwang, J. Oh, Y. Seok, J. K. Kim, H. Cho, T.-E. Park, J. Joo, W. Gao*", "t": "Photothermally gated nanorobots for active blood–brain barrier transcytosis and brain delivery", "j": "Science Robotics", "x": "11, eaef1928 (2026)", "u": "https://doi.org/10.1126/scirobotics.aef1928"}];
+document.getElementById('pubs').innerHTML=pubs.map((p,i)=>`<li id="pub-${i+1}"><span class="au">${me(p.a)}</span><a class="t" href="${esc(p.u)}">${esc(p.t)}</a><span class="j"><i>${esc(p.j)}</i> ${esc(p.x)}</span></li>`).join('');
+
+const talks=[
+['2026 MRS Spring Meeting & Exhibit','Honolulu, HI, USA','Oral presentation; Graduate Student Award','Symposium SB06: “Emerging Materials for Micro/Nanoscale Machines and Robots”'],
+['2026 Society of Engineering Science (SES) Annual Meeting','West Lafayette, IN, USA','Invited talk','Session: “Acoustofluidics and Bioacoustics”'],
+['2026 LABEST Week: MedTech and Bioscience Conferences','Los Angeles, CA, USA','Poster; Pearl Cohen Scientific Poster Competition, MedTech, Second Place',''],
+['2026 Nanoscribe User Meeting','UCLA, Los Angeles, CA, USA','Oral presentation',''],
+['2025 International Conference on Manipulation, Automation and Robotics at Small Scales (MARSS)','West Lafayette, IN, USA','Invited talk','Session: “Acoustics for Targeted Therapeutic Approaches”'],
+['2025 MRS Spring Meeting & Exhibit','Seattle, WA, USA','Oral presentation','Symposium SF03: “From Robotic Toward Autonomous Materials”'],
+['2020 Wiley International Conference on Materials in Information Technology','Online','Poster; Best Poster Award','']
 ];
-document.getElementById('skills-list').innerHTML=skills.map(s=>`<li><b>${esc(s[0])}</b><span>${esc(s[1])}</span></li>`).join('');
+document.getElementById('talks-list').innerHTML=talks.map(t=>`<li><b>${esc(t[0])}</b>, ${esc(t[1])}. <span class="ty">${esc(t[2])}.</span>${t[3]?`<span class="ses">${esc(t[3])}</span>`:''}</li>`).join('');
 
 const honors=[
-['2026 MRS Graduate Student Award','Materials Research Society'],
-['MIT Mechanical Engineering Rising Star','Massachusetts Institute of Technology'],
-['Invited talk, SES 2026','Purdue University'],
-['Mentoring','Two graduate students and four undergraduates at Caltech; three mentees entered graduate programs at Georgia Tech and UC Berkeley'],
-['Service','Steering Committee, Womxn in EAS at Caltech']
+['2026 MRS Graduate Student Award','2026'],
+['LABEST Pearl Cohen Scientific Poster Award, MedTech, Second Place','2026'],
+['MIT Mechanical Engineering Rising Stars','2025'],
+['CESASC Scholarship','2025'],
+['David and Molly Pyott Fellowship','2022–2024'],
+['National Scholarship, China','2019, 2020'],
+['First-Prize Scholarship, Nankai University','2019, 2020'],
+['Merit Student, Nankai University','2019, 2020'],
+['Outstanding Freshman Scholarship, Nankai University','2018'],
+['Samsung Scholarship','2016'],
+['Outstanding Student Leader Award, Nankai University','2016–2018']
 ];
-document.getElementById('honors').innerHTML=honors.map(s=>`<li><b>${esc(s[0])}</b><span>${esc(s[1])}</span></li>`).join('');
+document.getElementById('honors').innerHTML=honors.map(h=>`<li class="aw"><span>${esc(h[0])}</span><span class="y">${esc(h[1])}</span></li>`).join('');
+
+const skills=[
+['Microfabrication','Two-photon polymerization (Nanoscribe); lithography, e-beam processing and sputtering'],
+['Low-dimensional nanomaterials','Fabrication and characterization: 2D polymer films and graphene transfer, magnetic nanoparticle synthesis; SEM and TEM'],
+['Electronic materials and devices','Electronic materials and device characterization; transistor-based neuromorphic devices'],
+['Ultrasound imaging and acoustic actuation','Ultrasound imaging operation; ultrasound-driven propulsion of microrobots; closed-loop magnetic steering'],
+['Biological validation','Cell cultures, tumor spheroids and bladder cancer models']
+];
+document.getElementById('skills-list').innerHTML=skills.map(s=>`<li><b>${esc(s[0])}</b><span class="d">${esc(s[1])}</span></li>`).join('');
 }
 </script>
 </body>
