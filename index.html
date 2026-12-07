@@ -319,11 +319,12 @@ const honors=[
 document.getElementById('honors').innerHTML=honors.map(h=>`<li class="aw"><span>${esc(h[0])}</span><span class="y">${esc(h[1])}</span></li>`).join('');
 
 const skills=[
-['Microfabrication','Two-photon polymerization (Nanoscribe); lithography, e-beam processing and sputtering'],
-['Low-dimensional nanomaterials','Fabrication and characterization: 2D polymer films and graphene transfer, magnetic nanoparticle synthesis; SEM and TEM'],
-['Electronic materials and devices','Electronic materials and device characterization; transistor-based neuromorphic devices'],
-['Ultrasound imaging and acoustic actuation','Ultrasound imaging operation; ultrasound-driven propulsion of microrobots; closed-loop magnetic steering'],
-['Biological validation','Cell cultures, tumor spheroids and bladder cancer models']
+['Micro- and Nanofabrication','Two-photon polymerization (Nanoscribe), lithography, electron-beam evaporation, and sputtering'],
+['Materials Synthesis and Processing','2D conjugated polymer films, conjugated polymer nanowires and nanowire heterostructures, graphene transfer, and magnetic (Fe₃O₄) nanoparticles'],
+['Materials Characterization','SEM, AFM, TEM, XRD, XPS, UV–vis spectroscopy, Raman spectroscopy, NMR, and DLS'],
+['Electrical Characterization','I–V and C–V measurements and pulsed I–V testing (Keithley 4200-SCS Semiconductor Parameter Analyzer)'],
+['Acoustic Actuation and Imaging','Ultrasound transducer setups for microrobot propulsion, magnetic steering, and dual-probe ultrasound imaging for real-time tracking'],
+['Biological Validation','Cell culture, tumor spheroids, mouse bladder cancer models, and in vivo bioluminescence imaging (IVIS)']
 ];
 document.getElementById('skills-list').innerHTML=skills.map(s=>`<li><b>${esc(s[0])}</b><span class="d">${esc(s[1])}</span></li>`).join('');
 }
